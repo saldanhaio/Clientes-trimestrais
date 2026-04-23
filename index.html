@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Gestão de Energia Solar – Santa Casa da Bahia</title>
+  <!-- Dependências CDN (UMD — disponíveis como globais) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Módulos da aplicação -->
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav-bar no-print">
+  <div class="nav-logo">volt<span>xs</span></div>
+  <div class="nav-links">
+    <a href="#resumo" class="nav-link">Resumo</a>
+    <a href="#visao-geral" class="nav-link">Visão Geral</a>
+    <a href="#usina" class="nav-link">Usina</a>
+    <a href="#unidades" class="nav-link">Unidades</a>
+    <a href="#economia" class="nav-link">Economia</a>
+  </div>
+</nav>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="solar-icon">☀️</div>
+  <div class="cover-logo">volt<span>xs</span></div>
+  <div class="cover-tagline">Energia Solar Inteligente</div>
+  <div class="cover-badge">Relatório de Gestão de Energia</div>
+  <div class="cover-title">Santa Casa da Bahia</div>
+  <div class="cover-subtitle">Gestão Completa de Energia Solar</div>
+  <div class="cover-period">
+    <div class="cover-period-label">Período de Referência</div>
+    <div class="cover-period-value">1º Trimestre — Janeiro a Março 2025</div>
+  </div>
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="cover-stat-value">143.551</div>
+      <div class="cover-stat-label">kWh Gerados</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-value">R$ 128.490</div>
+      <div class="cover-stat-label">Economia Total</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-value">105,0%</div>
+      <div class="cover-stat-label">Desempenho</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-value">4</div>
+      <div class="cover-stat-label">Unidades</div>
+    </div>
+  </div>
+  <div class="cover-footer">Emitido em 22 de abril de 2025 · Voltxs Energia Solar</div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <!-- ===== DADOS DO CLIENTE ===== -->
+  <div id="resumo" class="section">
+    <div class="section-header">
+      <div class="section-icon">🏥</div>
+      <div>
+        <div class="section-title">Dados do Cliente</div>
+        <div class="section-subtitle">Informações cadastrais e da instalação</div>
+      </div>
+    </div>
+    <div class="client-info-grid">
+      <div class="info-block">
+        <div class="info-block-title">📋 Informações do Cliente</div>
+        <div class="info-row"><span class="info-row-label">Razão Social</span><span class="info-row-value">Santa Casa da Bahia</span></div>
+        <div class="info-row"><span class="info-row-label">CNPJ</span><span class="info-row-value">13.927.286/0001-40</span></div>
+        <div class="info-row"><span class="info-row-label">Endereço</span><span class="info-row-value">Salvador, BA</span></div>
+        <div class="info-row"><span class="info-row-label">Distribuidora</span><span class="info-row-value">COELBA</span></div>
+        <div class="info-row"><span class="info-row-label">Modalidade</span><span class="info-row-value">Geração Distribuída</span></div>
+        <div class="info-row"><span class="info-row-label">Período do Relatório</span><span class="info-row-value">Jan – Mar 2025</span></div>
+      </div>
+      <div class="info-block">
+        <div class="info-block-title">⚡ Dados da Usina</div>
+        <div class="info-row"><span class="info-row-label">Nome da Usina</span><span class="info-row-value">Usina Santa Casa BA</span></div>
+        <div class="info-row"><span class="info-row-label">Potência Instalada</span><span class="info-row-value">500 kWp</span></div>
+        <div class="info-row"><span class="info-row-label">Localização</span><span class="info-row-value">Camaçari, BA</span></div>
+        <div class="info-row"><span class="info-row-label">Número de Módulos</span><span class="info-row-value">1.000 painéis</span></div>
+        <div class="info-row"><span class="info-row-label">Início de Operação</span><span class="info-row-value">Janeiro 2024</span></div>
+        <div class="info-row"><span class="info-row-label">Número de Unidades</span><span class="info-row-value">4 unidades consumidoras</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KPIs GERAIS ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <div class="section-title">Resumo Executivo — 1º Trimestre 2025</div>
+        <div class="section-subtitle">Principais indicadores do período</div>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="alert-icon">🌟</div>
+      <div class="alert-text">
+        <strong>Excelente desempenho no trimestre!</strong> Sua usina operou acima do esperado, gerando <strong>143.551 kWh</strong> — <strong>5% acima da meta projetada</strong>. Isso representa uma economia expressiva na sua conta de energia e contribui diretamente para a sustentabilidade da instituição.
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-value">143.551</div>
+        <div class="kpi-label">Energia Gerada (kWh)</div>
+        <div class="kpi-trend">▲ 5,0% acima do esperado</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">🔄</div>
+        <div class="kpi-value">138.200</div>
+        <div class="kpi-label">Energia Compensada (kWh)</div>
+        <div class="kpi-trend">▲ 96,3% da geração</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-value">R$ 128.490</div>
+        <div class="kpi-label">Economia no Período</div>
+        <div class="kpi-trend">▲ R$ 42.830/mês em média</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-icon">🏦</div>
+        <div class="kpi-value">5.351</div>
+        <div class="kpi-label">Crédito Acumulado (kWh)</div>
+        <div class="kpi-trend">Válido por 60 meses</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-value">105,0%</div>
+        <div class="kpi-label">Desempenho da Usina</div>
+        <div class="kpi-trend">▲ Acima da meta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🌱</div>
+        <div class="kpi-value">71,8 t</div>
+        <div class="kpi-label">CO₂ Evitado (ton)</div>
+        <div class="kpi-trend">Equivale a 3.590 árvores</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VISÃO GERAL ===== -->
+  <div id="visao-geral" class="section">
+    <div class="section-header">
+      <div class="section-icon">📉</div>
+      <div>
+        <div class="section-title">Visão Geral — Consumo & Compensação</div>
+        <div class="section-subtitle">Dados mensais consolidados do trimestre</div>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">Consumo vs Compensação por Mês (kWh)</div>
+        <div class="chart-wrapper" style="height:260px">
+          <canvas id="chartConsumoCompensacao"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Economia Mensal (R$)</div>
+        <div class="chart-wrapper" style="height:260px">
+          <canvas id="chartEconomiaMensal"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">Crédito Acumulado por Mês (kWh)</div>
+        <div class="chart-wrapper" style="height:240px">
+          <canvas id="chartCreditoAcumulado"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Distribuição da Energia Gerada</div>
+        <div class="chart-wrapper" style="height:240px">
+          <canvas id="chartDistribuicao"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Tabela Detalhada</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Consumo (kWh)</th>
+          <th>Energia Recebida (kWh)</th>
+          <th>Compensação (kWh)</th>
+          <th>Taxa (R$)</th>
+          <th>Crédito Acum. (kWh)</th>
+          <th>Economia (R$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Janeiro/2025</td>
+          <td>52.400</td>
+          <td>46.881</td>
+          <td>46.881</td>
+          <td>R$ 1.240</td>
+          <td>0</td>
+          <td>R$ 41.850</td>
+        </tr>
+        <tr>
+          <td>Fevereiro/2025</td>
+          <td>50.100</td>
+          <td>44.936</td>
+          <td>44.936</td>
+          <td>R$ 1.180</td>
+          <td>0</td>
+          <td>R$ 40.130</td>
+        </tr>
+        <tr>
+          <td>Março/2025</td>
+          <td>53.800</td>
+          <td>51.734</td>
+          <td>46.383</td>
+          <td>R$ 1.290</td>
+          <td>5.351</td>
+          <td>R$ 46.510</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL TRIMESTRE</td>
+          <td>156.300</td>
+          <td>143.551</td>
+          <td>138.200</td>
+          <td>R$ 3.710</td>
+          <td>5.351</td>
+          <td>R$ 128.490</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ===== DESEMPENHO DA USINA ===== -->
+  <div id="usina" class="section page-break">
+    <div class="section-header">
+      <div class="section-icon">🏭</div>
+      <div>
+        <div class="section-title">Desempenho da Usina — Santa Casa BA</div>
+        <div class="section-subtitle">Energia gerada vs. esperada · 1º Trimestre 2025</div>
+      </div>
+    </div>
+
+    <div class="perf-meter">
+      <div class="gauge-wrap">
+        <div class="gauge-value">105,0%</div>
+        <div class="gauge-label">Desempenho Geral</div>
+        <div style="margin-top:8px"><span class="badge-good">✓ Acima da Meta</span></div>
+      </div>
+      <div class="perf-stats">
+        <div class="perf-stat">
+          <div class="perf-stat-value">143.551</div>
+          <div class="perf-stat-label">kWh Gerados</div>
+        </div>
+        <div class="perf-stat">
+          <div class="perf-stat-value">136.915</div>
+          <div class="perf-stat-label">kWh Esperados</div>
+        </div>
+        <div class="perf-stat">
+          <div class="perf-stat-value">+6.636</div>
+          <div class="perf-stat-label">kWh Excedente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">Energia Gerada vs Esperada por Mês (kWh)</div>
+        <div class="chart-wrapper" style="height:280px">
+          <canvas id="chartDesempenhoMensal"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Desempenho Acumulado (kWh)</div>
+        <div class="chart-wrapper" style="height:280px">
+          <canvas id="chartDesempenhoAcumulado"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Tabela de Desempenho</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Energia Gerada (kWh)</th>
+          <th>Energia Esperada (kWh)</th>
+          <th>Gerado/Esperado (%)</th>
+          <th>Gerado Acumulado (kWh)</th>
+          <th>Esperado Acumulado (kWh)</th>
+          <th>Acum. Gerado/Esperado (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Janeiro/2025</td>
+          <td>46.881</td>
+          <td>47.768</td>
+          <td><span class="badge-warn">98,1%</span></td>
+          <td>46.881</td>
+          <td>47.768</td>
+          <td><span class="badge-warn">98,1%</span></td>
+        </tr>
+        <tr>
+          <td>Fevereiro/2025</td>
+          <td>44.936</td>
+          <td>41.206</td>
+          <td><span class="badge-good">109,1%</span></td>
+          <td>91.817</td>
+          <td>88.974</td>
+          <td><span class="badge-good">103,2%</span></td>
+        </tr>
+        <tr>
+          <td>Março/2025</td>
+          <td>51.734</td>
+          <td>47.941</td>
+          <td><span class="badge-good">107,9%</span></td>
+          <td>143.551</td>
+          <td>136.915</td>
+          <td><span class="badge-good">104,8%</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL TRIMESTRE</td>
+          <td>143.551</td>
+          <td>136.915</td>
+          <td><span class="badge-good">105,0%</span></td>
+          <td>143.551</td>
+          <td>136.915</td>
+          <td><span class="badge-good">104,8%</span></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="highlight-band" style="margin-top:20px">
+      <div class="highlight-band-icon">💡</div>
+      <div class="highlight-band-text">
+        <strong>O que significa isso para você?</strong><br>
+        Sua usina gerou <strong>6.636 kWh a mais</strong> do que o previsto no trimestre. Isso equivale a <strong>R$ 5.930 em energia extra</strong> que foi diretamente convertida em créditos para suas unidades consumidoras, reduzindo ainda mais sua conta de energia.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== UNIDADES CONSUMIDORAS ===== -->
+  <div id="unidades" class="section page-break">
+    <div class="section-header">
+      <div class="section-icon">🏢</div>
+      <div>
+        <div class="section-title">Unidades Consumidoras</div>
+        <div class="section-subtitle">Desempenho individual de cada unidade no trimestre</div>
+      </div>
+    </div>
+
+    <div class="unit-grid">
+      <!-- UC 001 -->
+      <div class="unit-card">
+        <div class="unit-card-header">
+          <div class="unit-avatar">1</div>
+          <div>
+            <div class="unit-name">Hospital Principal</div>
+            <div class="unit-id">UC 3002847291 · Classe: Comercial</div>
+          </div>
+        </div>
+        <div class="unit-metrics">
+          <div class="unit-metric">
+            <div class="unit-metric-value">78.200</div>
+            <div class="unit-metric-label">Consumo (kWh)</div>
+          </div>
+          <div class="unit-metric highlight">
+            <div class="unit-metric-value">71.840</div>
+            <div class="unit-metric-label">Energia Recebida (kWh)</div>
+          </div>
+          <div class="unit-metric green">
+            <div class="unit-metric-value">69.100</div>
+            <div class="unit-metric-label">Compensação (kWh)</div>
+          </div>
+          <div class="unit-metric">
+            <div class="unit-metric-value">2.740</div>
+            <div class="unit-metric-label">Crédito Acum. (kWh)</div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Compensação / Consumo</span><span>88,4%</span></div>
+          <div class="progress-bar"><div class="progress-fill green" style="width:88.4%"></div></div>
+        </div>
+        <div class="unit-footer">
+          <div>
+            <div class="unit-economy">R$ 61.740</div>
+            <div class="unit-economy-label">Economia no Trimestre</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.8rem;font-weight:700;color:#374151">Taxa: R$ 1.850</div>
+            <div style="font-size:0.7rem;color:#6b7280">Custo de disponibilidade</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC 002 -->
+      <div class="unit-card">
+        <div class="unit-card-header">
+          <div class="unit-avatar">2</div>
+          <div>
+            <div class="unit-name">Pronto-Socorro</div>
+            <div class="unit-id">UC 3002847292 · Classe: Comercial</div>
+          </div>
+        </div>
+        <div class="unit-metrics">
+          <div class="unit-metric">
+            <div class="unit-metric-value">42.600</div>
+            <div class="unit-metric-label">Consumo (kWh)</div>
+          </div>
+          <div class="unit-metric highlight">
+            <div class="unit-metric-value">40.100</div>
+            <div class="unit-metric-label">Energia Recebida (kWh)</div>
+          </div>
+          <div class="unit-metric green">
+            <div class="unit-metric-value">40.100</div>
+            <div class="unit-metric-label">Compensação (kWh)</div>
+          </div>
+          <div class="unit-metric">
+            <div class="unit-metric-value">0</div>
+            <div class="unit-metric-label">Crédito Acum. (kWh)</div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Compensação / Consumo</span><span>94,1%</span></div>
+          <div class="progress-bar"><div class="progress-fill green" style="width:94.1%"></div></div>
+        </div>
+        <div class="unit-footer">
+          <div>
+            <div class="unit-economy">R$ 35.810</div>
+            <div class="unit-economy-label">Economia no Trimestre</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.8rem;font-weight:700;color:#374151">Taxa: R$ 1.020</div>
+            <div style="font-size:0.7rem;color:#6b7280">Custo de disponibilidade</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC 003 -->
+      <div class="unit-card">
+        <div class="unit-card-header">
+          <div class="unit-avatar">3</div>
+          <div>
+            <div class="unit-name">Administração</div>
+            <div class="unit-id">UC 3002847293 · Classe: Comercial</div>
+          </div>
+        </div>
+        <div class="unit-metrics">
+          <div class="unit-metric">
+            <div class="unit-metric-value">22.400</div>
+            <div class="unit-metric-label">Consumo (kWh)</div>
+          </div>
+          <div class="unit-metric highlight">
+            <div class="unit-metric-value">20.811</div>
+            <div class="unit-metric-label">Energia Recebida (kWh)</div>
+          </div>
+          <div class="unit-metric green">
+            <div class="unit-metric-value">20.811</div>
+            <div class="unit-metric-label">Compensação (kWh)</div>
+          </div>
+          <div class="unit-metric">
+            <div class="unit-metric-value">0</div>
+            <div class="unit-metric-label">Crédito Acum. (kWh)</div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Compensação / Consumo</span><span>92,9%</span></div>
+          <div class="progress-bar"><div class="progress-fill green" style="width:92.9%"></div></div>
+        </div>
+        <div class="unit-footer">
+          <div>
+            <div class="unit-economy">R$ 18.580</div>
+            <div class="unit-economy-label">Economia no Trimestre</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.8rem;font-weight:700;color:#374151">Taxa: R$ 540</div>
+            <div style="font-size:0.7rem;color:#6b7280">Custo de disponibilidade</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC 004 -->
+      <div class="unit-card">
+        <div class="unit-card-header">
+          <div class="unit-avatar">4</div>
+          <div>
+            <div class="unit-name">Almoxarifado</div>
+            <div class="unit-id">UC 3002847294 · Classe: Comercial</div>
+          </div>
+        </div>
+        <div class="unit-metrics">
+          <div class="unit-metric">
+            <div class="unit-metric-value">13.100</div>
+            <div class="unit-metric-label">Consumo (kWh)</div>
+          </div>
+          <div class="unit-metric highlight">
+            <div class="unit-metric-value">10.800</div>
+            <div class="unit-metric-label">Energia Recebida (kWh)</div>
+          </div>
+          <div class="unit-metric green">
+            <div class="unit-metric-value">7.289</div>
+            <div class="unit-metric-label">Compensação (kWh)</div>
+          </div>
+          <div class="unit-metric">
+            <div class="unit-metric-value">2.611</div>
+            <div class="unit-metric-label">Crédito Acum. (kWh)</div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Compensação / Consumo</span><span>55,6%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:55.6%"></div></div>
+        </div>
+        <div class="unit-footer">
+          <div>
+            <div class="unit-economy">R$ 12.360</div>
+            <div class="unit-economy-label">Economia no Trimestre</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.8rem;font-weight:700;color:#374151">Taxa: R$ 300</div>
+            <div style="font-size:0.7rem;color:#6b7280">Custo de disponibilidade</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráfico comparativo por unidade -->
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">Consumo vs Compensação por Unidade (kWh)</div>
+        <div class="chart-wrapper" style="height:280px">
+          <canvas id="chartUnidades"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Economia por Unidade (R$)</div>
+        <div class="chart-wrapper" style="height:280px">
+          <canvas id="chartEconomiaUnidades"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela por unidade -->
+    <div class="section-label">Resumo por Unidade — Trimestre</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Unidade</th>
+          <th>Consumo (kWh)</th>
+          <th>Energia Recebida (kWh)</th>
+          <th>Compensação (kWh)</th>
+          <th>Taxa (R$)</th>
+          <th>Crédito Acum. (kWh)</th>
+          <th>Economia (R$)</th>
+          <th>% Compensado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hospital Principal</td>
+          <td>78.200</td>
+          <td>71.840</td>
+          <td>69.100</td>
+          <td>R$ 1.850</td>
+          <td>2.740</td>
+          <td>R$ 61.740</td>
+          <td><span class="badge-good">88,4%</span></td>
+        </tr>
+        <tr>
+          <td>Pronto-Socorro</td>
+          <td>42.600</td>
+          <td>40.100</td>
+          <td>40.100</td>
+          <td>R$ 1.020</td>
+          <td>0</td>
+          <td>R$ 35.810</td>
+          <td><span class="badge-good">94,1%</span></td>
+        </tr>
+        <tr>
+          <td>Administração</td>
+          <td>22.400</td>
+          <td>20.811</td>
+          <td>20.811</td>
+          <td>R$ 540</td>
+          <td>0</td>
+          <td>R$ 18.580</td>
+          <td><span class="badge-good">92,9%</span></td>
+        </tr>
+        <tr>
+          <td>Almoxarifado</td>
+          <td>13.100</td>
+          <td>10.800</td>
+          <td>7.289</td>
+          <td>R$ 300</td>
+          <td>2.611</td>
+          <td>R$ 12.360</td>
+          <td><span class="badge-warn">55,6%</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL</td>
+          <td>156.300</td>
+          <td>143.551</td>
+          <td>137.300</td>
+          <td>R$ 3.710</td>
+          <td>5.351</td>
+          <td>R$ 128.490</td>
+          <td><span class="badge-good">87,9%</span></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ===== ANÁLISE DE ECONOMIA ===== -->
+  <div id="economia" class="section page-break">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <div>
+        <div class="section-title">Análise de Economia</div>
+        <div class="section-subtitle">Impacto financeiro da energia solar no seu negócio</div>
+      </div>
+    </div>
+
+    <div class="economy-compare" style="margin-bottom:28px">
+      <div class="economy-box without">
+        <div class="economy-box-label">❌ Sem Energia Solar</div>
+        <div class="economy-box-value">R$ 139.610</div>
+        <div class="economy-box-sub">Custo estimado no trimestre</div>
+      </div>
+      <div class="economy-arrow">→</div>
+      <div class="economy-box with">
+        <div class="economy-box-label">✅ Com Energia Solar</div>
+        <div class="economy-box-value">R$ 11.120</div>
+        <div class="economy-box-sub">Custo real no trimestre</div>
+      </div>
+      <div class="economy-arrow">→</div>
+      <div class="economy-savings">
+        <div class="economy-savings-label">🎉 Você Economizou</div>
+        <div class="economy-savings-value">R$ 128.490</div>
+        <div class="economy-savings-pct">92,0% de redução na conta</div>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">Evolução da Economia Acumulada (R$)</div>
+        <div class="chart-wrapper" style="height:260px">
+          <canvas id="chartEconomiaAcumulada"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Projeção Anual de Economia (R$)</div>
+        <div class="chart-wrapper" style="height:260px">
+          <canvas id="chartProjecaoAnual"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      <div class="highlight-band-icon">🚀</div>
+      <div class="highlight-band-text">
+        <strong>Projeção para 2025:</strong> Com base no desempenho atual, estimamos uma economia anual de <strong>R$ 513.960</strong> para a Santa Casa da Bahia. Ao longo dos <strong>25 anos de vida útil</strong> do sistema, isso representa uma economia total projetada de <strong>R$ 12,8 milhões</strong> — um investimento que se paga e continua gerando retorno.
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:20px">
+      <div class="chart-card-title">Comparativo Mensal: Conta com Solar vs Sem Solar (R$)</div>
+      <div class="chart-wrapper" style="height:220px">
+        <canvas id="chartComparativo"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== IMPACTO AMBIENTAL ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🌿</div>
+      <div>
+        <div class="section-title">Impacto Ambiental</div>
+        <div class="section-subtitle">Sua contribuição para um planeta mais sustentável</div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-icon">🌱</div>
+        <div class="kpi-value">71,8 t</div>
+        <div class="kpi-label">CO₂ Evitado no Trimestre</div>
+        <div class="kpi-trend">Fator MCTIC 2024</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">🌳</div>
+        <div class="kpi-value">3.590</div>
+        <div class="kpi-label">Árvores Equivalentes</div>
+        <div class="kpi-trend">Plantadas e crescidas por 10 anos</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">🚗</div>
+        <div class="kpi-value">286.400</div>
+        <div class="kpi-label">km de Carro Evitados</div>
+        <div class="kpi-trend">Veículo a combustão médio</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">💧</div>
+        <div class="kpi-value">143.551</div>
+        <div class="kpi-label">Litros de Água Poupados</div>
+        <div class="kpi-trend">Geração termoelétrica evitada</div>
+      </div>
+    </div>
+    <div class="alert-box" style="margin-top:16px">
+      <div class="alert-icon">🌍</div>
+      <div class="alert-text">
+        A Santa Casa da Bahia está contribuindo ativamente para a <strong>transição energética</strong> do Brasil. Ao gerar energia limpa e renovável, a instituição demonstra responsabilidade ambiental e social, alinhando-se aos <strong>Objetivos de Desenvolvimento Sustentável (ODS)</strong> da ONU.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COMMERCIAL FOOTER ===== -->
+  <div class="commercial-section no-print">
+    <div class="commercial-emoji">🌟</div>
+    <div class="commercial-title">Obrigado pela sua <span>confiança</span>, Santa Casa!</div>
+    <div class="commercial-text">
+      É uma honra fazer parte da jornada de sustentabilidade da Santa Casa da Bahia. Sua usina continua entregando resultados excepcionais e gerando economia real para a instituição. Estamos sempre à disposição para garantir o máximo desempenho do seu sistema.
+    </div>
+    <a href="#" class="commercial-cta">📞 Falar com nosso time</a>
+    <div class="commercial-contacts">
+      <div class="commercial-contact"><strong>📧 E-mail</strong><br>contato@voltxs.com.br</div>
+      <div class="commercial-contact"><strong>📱 WhatsApp</strong><br>(71) 9 9999-0000</div>
+      <div class="commercial-contact"><strong>🌐 Portal</strong><br>app.voltxs.com.br</div>
+      <div class="commercial-contact"><strong>📍 Endereço</strong><br>Salvador, Bahia</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:#9ca3af;font-size:0.78rem;padding:20px 0 40px">
+    Relatório gerado automaticamente pela plataforma Voltxs · 1º Trimestre 2025 · Todos os direitos reservados
+  </div>
+
+</div><!-- /container -->
+
+
+</body>
+</html>
